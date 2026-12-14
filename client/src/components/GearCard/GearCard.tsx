@@ -3,6 +3,7 @@ import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
 import type { GearPreview } from "../../types/gear";
 import AvailabilityBadge from "../AvailabilityBadge/AvailabilityBadge";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 interface GearCardProps {
   gear: GearPreview;
@@ -10,6 +11,7 @@ interface GearCardProps {
 }
 
 const GearCard = ({ gear, source = "explore" }: GearCardProps) => {
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
   const ownerName = source === "explore" ? gear.ownerName : undefined;
 
   return (
@@ -62,11 +64,13 @@ const GearCard = ({ gear, source = "explore" }: GearCardProps) => {
             overflow: "hidden",
           }}
         >
-          {gear.imageUrl ? (
+          {gear.imageUrl && gear.imageUrl !== failedImageUrl ? (
             <Box
               component="img"
               src={gear.imageUrl}
               alt={`${gear.brand} ${gear.model}${gear.finish ? ` in ${gear.finish}` : ""}`}
+              onError={() => setFailedImageUrl(gear.imageUrl ?? null)}
+              onLoad={() => setFailedImageUrl(null)}
               sx={{
                 width: "100%",
                 height: "100%",
@@ -169,7 +173,11 @@ const GearCard = ({ gear, source = "explore" }: GearCardProps) => {
             <AvailabilityBadge availability={gear.availability} />
           </Box>
           {ownerName && (
-            <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ overflowWrap: "anywhere" }}
+            >
               Owned by {ownerName}
             </Typography>
           )}
