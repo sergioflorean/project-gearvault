@@ -67,6 +67,7 @@ const GearDetail = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
   const gear =
     collectionGear?.id === id
@@ -403,10 +404,12 @@ const GearDetail = () => {
               justifyContent: "center",
             }}
           >
-            {gear.imageUrl ? (
+            {gear.imageUrl && gear.imageUrl !== failedImageUrl ? (
               <Box
                 component="img"
                 src={gear.imageUrl}
+                onError={() => setFailedImageUrl(gear.imageUrl ?? null)}
+                onLoad={() => setFailedImageUrl(null)}
                 alt={`${gear.brand} ${gear.model}${gear.finish ? ` in ${gear.finish}` : ""}`}
                 sx={{
                   width: "100%",
