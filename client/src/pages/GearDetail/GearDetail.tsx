@@ -12,12 +12,11 @@ import {
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import Main from "../../components/Main/Main";
-import { mockGear } from "../../utils/mockGear";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
 import AvailabilityBadge from "../../components/AvailabilityBadge/AvailabilityBadge";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import MarketInfo from "../../components/MarketInfo/MarketInfo";
-import { useEffect, useState, useMemo, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { fetchReverbListings } from "../../utils/reverbApi";
 import { mapReverbListingsToMarketData } from "../../utils/reverbMapper";
 import {
@@ -69,17 +68,12 @@ const GearDetail = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 
-  const originalGear = useMemo(
-    () => mockGear.find((item) => item.id === id),
-    [id],
-  );
-
   const gear =
     collectionGear?.id === id
       ? collectionGear
       : publicGear?.id === id
         ? publicGear
-        : originalGear;
+        : null;
 
   const gearId = gear?.id;
   const brand = gear?.brand;
@@ -92,7 +86,7 @@ const GearDetail = () => {
       : null;
 
   useEffect(() => {
-    if (!id || originalGear) return;
+    if (!id) return;
 
     let isActive = true;
 
@@ -118,9 +112,9 @@ const GearDetail = () => {
     return () => {
       isActive = false;
     };
-  }, [id, originalGear]);
+  }, [id]);
   useEffect(() => {
-    if (!id || !token || originalGear) return;
+    if (!id || !token) return;
 
     let isActive = true;
 
@@ -143,7 +137,7 @@ const GearDetail = () => {
     return () => {
       isActive = false;
     };
-  }, [id, token, originalGear]);
+  }, [id, token]);
 
   const isOwner = Boolean(
     token && collectionGear && gear?.id === collectionGear.id,
@@ -270,7 +264,7 @@ const GearDetail = () => {
     }
   };
 
-  const isLoadingDetail = Boolean(id && !originalGear && !gear && !detailError);
+  const isLoadingDetail = Boolean(id && !gear && !detailError);
 
   return (
     <Main>
