@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import mongoose from "mongoose";
 import User from "../models/user.js";
 import { ERROR_MESSAGES } from "../config/constants.js";
+import { env } from "../config/env.js";
 
 import jwt from "jsonwebtoken";
 
@@ -121,7 +122,7 @@ export const login = async (req: Request, res: Response) => {
     return;
   }
 
-  const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET!, {
+  const token = jwt.sign({ userId: user._id }, env.JWT_SECRET, {
     expiresIn: "7d",
   });
 

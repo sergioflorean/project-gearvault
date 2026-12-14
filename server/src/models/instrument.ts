@@ -1,5 +1,14 @@
 import { Schema, model } from "mongoose";
 
+const isHttpUrl = (value: string): boolean => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const instrumentSchema = new Schema(
   {
     owner: {
@@ -42,12 +51,7 @@ const instrumentSchema = new Schema(
         validator: (value: string) => {
           if (!value) return true;
 
-          try {
-            const url = new URL(value);
-            return url.protocol === "http:" || url.protocol === "https:";
-          } catch {
-            return false;
-          }
+          return isHttpUrl(value);
         },
         message: "Image URL must be a valid HTTP or HTTPS URL",
       },
@@ -55,6 +59,10 @@ const instrumentSchema = new Schema(
     photoUrls: {
       type: [String],
       default: [],
+      validate: {
+        validator: (urls: string[]) => urls.every(isHttpUrl),
+        message: "Each photo URL must be a valid HTTP or HTTPS URL",
+      },
     },
     availability: {
       type: String,
