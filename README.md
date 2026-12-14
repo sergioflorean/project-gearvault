@@ -2,56 +2,50 @@
 
 **Your gear. Your collection. Your story.**
 
-GearVault is a full-stack web application for musicians and gear enthusiasts to catalog guitars, amplifiers, and effects pedals, explore other instruments, and check marketplace price references.
+GearVault is a full-stack web application for musicians and gear enthusiasts to catalog guitars, amplifiers, and effects pedals, explore other collections, and check marketplace price references.
 
-Built as a Software Engineering capstone project for TripleTen, GearVault combines a React and TypeScript frontend with an Express API and MongoDB Atlas.
+Built with React, TypeScript, Express, and MongoDB, GearVault brings instrument collections and market information together in one place.
 
-## Project Status
-
-**Stage 2 — Full-Stack Application Live**
-
-GearVault is deployed on Vercel with React, Express, and MongoDB Atlas. Registration, login, Explore, and personal collection management have been tested through the public application.
+## Live Application
 
 - **Frontend:** https://gearvault-olive.vercel.app
 - **Backend API:** https://gearvault-api.vercel.app
 - **API health check:** https://gearvault-api.vercel.app/health
-- **Release branch:** stage-fullstack
-
-Final security checks and TripleTen submission are pending.
 
 ## Features
 
 ### Explore
 
 - Browse guitars, amplifiers, and effects pedals in a public catalog.
-- Search by brand, model, and other instrument details, and filter by category.
-- View individual instrument pages without signing in.
-- Explore database-backed listings alongside predefined demonstration instruments.
+- Search by brand, model, and other instrument details.
+- Filter instruments by category.
+- Open instrument details without signing in.
+- Discover instruments from different collectors.
 
 ### My Collection
 
 - Create, view, edit, and delete instruments in a personal collection.
 - Record brand, model, category, year, finish, serial number, image URL, and availability.
-- Mark instruments as Not for sale, For sale, or Open to trade.
+- Mark instruments as **Not for sale**, **For sale**, or **Open to trade**.
 - View collection statistics by instrument category.
-- See confirmation messages after creating, updating, or deleting an instrument.
-- Access collections from different sessions through MongoDB rather than storing instrument records in the browser.
+- Receive confirmation messages after creating, updating, or deleting an instrument.
+- Access the same collection across sessions and devices.
 
 ### Authentication and Authorization
 
-- Create an account and sign in with email and password.
+- Create an account and sign in with an email and password.
 - Protect personal collection routes with JWT authentication.
-- Restore sessions using the token saved in localStorage.
-- Validate the session against the API and clear invalid credentials.
-- Restrict private instrument operations to their owner on the backend.
+- Restore sessions using a token saved in localStorage.
+- Validate sessions against the API and clear invalid credentials.
+- Restrict private instrument operations to their owner.
 
 ### Instrument Details and Market Information
 
-- View specifications, images, and availability status.
+- View instrument specifications, images, and availability.
 - Retrieve active Reverb listings using the instrument's brand, model, and category.
-- Display comparable asking prices and a reference price range when sufficient data is available.
+- Display comparable asking prices and market references when sufficient data is available.
 - Open marketplace listings through their external links.
-- Handle loading, empty results, and API failures without interrupting the rest of the application.
+- Handle loading, empty results, and API errors without interrupting the rest of the application.
 
 ### User Experience
 
@@ -70,6 +64,7 @@ Final security checks and TripleTen submission are pending.
 - Material UI
 - Emotion
 - React Router
+- Fetch API
 
 ### Backend
 
@@ -82,12 +77,11 @@ Final security checks and TripleTen submission are pending.
 - express-rate-limit
 - CORS
 
-### External Services
+### Services
 
 - MongoDB Atlas
 - Reverb API
 - Vercel
-- GitHub
 
 ## Architecture
 
@@ -95,56 +89,54 @@ GearVault uses a client-server architecture within a single repository.
 
 ### Frontend
 
-The client/ directory contains the React application, routing, authentication context, forms, instrument pages, and API clients.
+The `client/` directory contains the React application, routing, authentication context, forms, instrument pages, and API clients.
 
-React Router handles navigation, while CurrentUserContext manages authentication state. API requests are handled using the Fetch API.
+React Router handles navigation, while `CurrentUserContext` manages authentication state.
 
 ### Backend
 
-The server/ directory contains the Express REST API, organized into routes, controllers, Mongoose models, authentication middleware, configuration, and error handling.
+The `server/` directory contains the Express REST API, organized into routes, controllers, Mongoose models, authentication middleware, configuration, and error handling.
 
 The backend handles authentication, authorization, request validation, and instrument management.
 
 ### Database
 
-MongoDB Atlas stores user accounts and instruments.
+MongoDB stores user accounts and instruments. Each instrument is associated with an owner, and the backend enforces ownership checks for private operations.
 
-Each instrument is associated with an owner. Ownership checks are enforced by the backend to prevent unauthorized modifications.
+Instrument records are stored in MongoDB. Browser localStorage is used to persist the authentication token.
 
 ### API Integration
 
-The frontend connects to the GearVault API using the VITE_API_URL environment variable.
+The frontend connects to the GearVault API using the `VITE_API_URL` environment variable.
 
-Protected requests include a JWT in the Authorization header.
+Authenticated requests include a JWT in the `Authorization` header. The token is read from localStorage when an API request is made.
 
-Instrument records are stored in MongoDB. Browser localStorage is used to persist the authentication token, not the instrument collection.
-
-Reverb API integration is handled separately to retrieve live marketplace listings.
+The Reverb integration retrieves marketplace listings separately.
 
 ## API Endpoints
 
 ### System
 
-- GET /health — Check API status.
+- `GET /health` — Check API status.
 
 ### Authentication
 
-- POST /signup — Register a new user.
-- POST /signin — Authenticate a user and return a JWT.
-- GET /users/me — Retrieve the authenticated user's profile.
+- `POST /signup` — Register a new user.
+- `POST /signin` — Authenticate a user and return a JWT.
+- `GET /users/me` — Retrieve the authenticated user's profile.
 
 ### Public Catalog
 
-- GET /api/explore — Retrieve publicly available instruments.
-- GET /api/explore/:id — Retrieve a public instrument by ID.
+- `GET /api/explore` — Retrieve public instruments.
+- `GET /api/explore/:id` — Retrieve a public instrument by ID.
 
 ### Instrument Collection
 
-- GET /api/instruments — Retrieve the authenticated user's instruments.
-- POST /api/instruments — Add an instrument.
-- GET /api/instruments/:id — Retrieve an owned instrument.
-- PATCH /api/instruments/:id — Update an instrument.
-- DELETE /api/instruments/:id — Delete an instrument.
+- `GET /api/instruments` — Retrieve the authenticated user's instruments.
+- `POST /api/instruments` — Add an instrument.
+- `GET /api/instruments/:id` — Retrieve an owned instrument.
+- `PATCH /api/instruments/:id` — Update an instrument.
+- `DELETE /api/instruments/:id` — Delete an instrument.
 
 The API validates request data, hashes passwords with bcrypt, applies rate limiting to authentication routes, and checks instrument ownership before protected operations.
 
@@ -159,108 +151,121 @@ The API validates request data, hashes passwords with bcrypt, applies rate limit
 
 ### 1. Clone the Repository
 
-Clone the project and switch to the full-stack development branch.
-
-    git clone https://github.com/sergioflorean/project-gearvault.git
-    cd project-gearvault
-    git switch stage-fullstack
+```bash
+git clone https://github.com/sergioflorean/project-gearvault.git && cd project-gearvault
+```
 
 ### 2. Install Dependencies
 
-Run the following commands from the project root.
+From the project root:
 
-    npm --prefix client ci
-    npm --prefix server ci
+```bash
+npm run install:all
+```
+
+The frontend and backend maintain separate `package-lock.json` files.
 
 ### 3. Configure Environment Variables
 
-Create local environment files from the provided examples.
+Create local environment files from the provided examples:
 
-    cp client/.env.example client/.env
-    cp server/.env.example server/.env
+```bash
+cp client/.env.example client/.env && cp server/.env.example server/.env
+```
 
-Configure the frontend environment in client/.env.
+Configure the frontend environment in `client/.env`:
 
-    VITE_API_URL=http://localhost:3001
-    VITE_REVERB_API_URL=https://api.reverb.com/api
+```env
+VITE_API_URL=http://localhost:3001
+VITE_REVERB_API_URL=https://api.reverb.com/api
+```
 
-Configure the backend environment in server/.env.
+Configure the backend environment in `server/.env`:
 
-    PORT=3001
-    MONGO_URI=your_mongodb_atlas_connection_string
-    JWT_SECRET=your_secure_jwt_secret
-    CLIENT_URL=http://localhost:5173
+```env
+PORT=3001
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_secure_jwt_secret
+CLIENT_URL=http://localhost:5173
+```
 
 Replace the placeholder values with your own MongoDB connection string and a strong, randomly generated JWT secret.
+
+The backend validates `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL` at startup. If any of these variables is missing or empty, the server stops and displays the name of the missing variable without exposing its value.
 
 Configure MongoDB Atlas Network Access to permit the environment running the server to connect to your cluster.
 
 **Never commit real credentials, tokens, or local environment files to GitHub.**
 
-The .env.example files are provided as configuration templates.
+The `.env.example` files are provided as configuration templates.
 
 ### 4. Run Locally
 
-Start the backend from the project root.
+Start the backend from the project root:
 
-    npm run dev:server
+```bash
+npm run dev:server
+```
 
-Open a second terminal in the project root and start the frontend.
+Open a second terminal in the project root and start the frontend:
 
-    npm run dev:client
+```bash
+npm run dev:client
+```
 
-The application will be available at the following addresses.
+The application will be available at:
 
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:3001
 - API health check: http://localhost:3001/health
 
-To verify that the API is running, execute:
+To verify that the API is running:
 
-    curl http://localhost:3001/health
+```bash
+curl http://localhost:3001/health
+```
 
 ## Available Commands
 
-The following commands are available from the project root.
+The following commands are available from the project root:
 
-- **npm run dev:client** — Start the Vite development server.
-- **npm run dev:server** — Start Express in development mode.
-- **npm run lint** — Run ESLint for frontend and backend.
-- **npm run build** — Build frontend and backend.
-- **npm run start:server** — Start the compiled Express backend.
+- `npm run install:all` — Install frontend and backend dependencies.
+- `npm run dev:client` — Start the Vite development server.
+- `npm run dev:server` — Start Express in development mode.
+- `npm run lint` — Run ESLint for frontend and backend.
+- `npm run build` — Build frontend and backend.
+- `npm run start:server` — Start the compiled Express backend.
 
-Run npm run build before npm run start:server if the compiled backend is not already available.
+Run `npm run build` before `npm run start:server` if the compiled backend is not already available.
 
 ## Project Structure
-
-The repository is divided into frontend, backend, and documentation directories.
 
 ### client/
 
 Contains the React frontend.
 
-- public/ — Static assets and instrument images.
-- src/components/ — Reusable interface components.
-- src/context/ — Authentication context and provider.
-- src/pages/ — Application pages and routes.
-- src/types/ — TypeScript interfaces and types.
-- src/utils/ — API clients, utilities, and market calculations.
-- .env.example — Frontend environment configuration template.
-- package.json — Frontend dependencies and scripts.
-- vercel.json — Frontend deployment configuration.
+- `public/` — Static assets.
+- `src/components/` — Reusable interface components.
+- `src/context/` — Authentication context and provider.
+- `src/pages/` — Application pages and routes.
+- `src/types/` — TypeScript interfaces and types.
+- `src/utils/` — API clients, utilities, and market calculations.
+- `.env.example` — Frontend environment configuration template.
+- `package.json` — Frontend dependencies and scripts.
+- `vercel.json` — Frontend deployment configuration.
 
 ### server/
 
 Contains the Express backend.
 
-- src/config/ — Shared constants and configuration.
-- src/controllers/ — Authentication and instrument controllers.
-- src/middleware/ — Authentication and error-handling middleware.
-- src/models/ — MongoDB models.
-- src/routes/ — API route definitions.
-- src/app.ts — Express application and database connection.
-- .env.example — Backend environment configuration template.
-- package.json — Backend dependencies and scripts.
+- `src/config/` — Shared constants and environment configuration.
+- `src/controllers/` — Authentication and instrument controllers.
+- `src/middleware/` — Authentication and error-handling middleware.
+- `src/models/` — MongoDB models.
+- `src/routes/` — API route definitions.
+- `src/app.ts` — Express application and database connection.
+- `.env.example` — Backend environment configuration template.
+- `package.json` — Backend dependencies and scripts.
 
 ### docs/
 
@@ -268,23 +273,19 @@ Contains additional project documentation, including Reverb API integration note
 
 ### Root Files
 
-- package.json — Shared development, lint, and build scripts.
-- README.md — Main project documentation.
-
-Frontend and backend dependencies are maintained separately.
+- `package.json` — Shared installation, development, lint, and build scripts.
+- `README.md` — Main project documentation.
 
 ## Instrument Images
-
-GearVault supports image URLs for instruments and includes local image assets for demonstration items.
 
 Users can add or update an instrument's image URL. Instruments without an image display a placeholder.
 
 Image handling includes:
 
-- Predefined photographs for demonstration instruments.
-- Optional image URLs for personal instruments.
+- Optional image URLs for instruments.
 - Image replacement and removal.
-- Fallback images when no photograph is available.
+- A placeholder when no photograph is available.
+- Backend validation for image URLs and entries in `photoUrls`.
 
 Uploading images directly from a device and managing cloud image storage are not included in the current release.
 
@@ -292,7 +293,7 @@ Uploading images directly from a device and managing cloud image storage are not
 
 GearVault integrates with Reverb to retrieve third-party marketplace listings.
 
-The integration uses instrument information, including brand, model, and category, to search for comparable gear.
+The integration uses an instrument's brand, model, and category to search for comparable gear.
 
 Features include:
 
@@ -317,33 +318,9 @@ The calculations follow several rules:
 - Reference prices are based on active marketplace listings.
 - Asking prices are distinguished from confirmed sales or professional appraisals.
 
-These values are intended to help users understand current marketplace asking prices, not provide official appraisals.
+These values help users understand current marketplace asking prices; they are not official appraisals.
 
-For more information, see docs/reverb-api.md.
-
-## Deployment Status
-
-### Frontend — Production
-
-https://gearvault-olive.vercel.app
-
-The React application is deployed on Vercel from the stage-fullstack branch. The project uses client/ as its root directory.
-
-The production VITE_API_URL points to https://gearvault-api.vercel.app.
-
-### Backend — Production
-
-https://gearvault-api.vercel.app
-
-The Express API is deployed on Vercel and connected to MongoDB Atlas.
-
-Production environment variables include MONGO_URI, JWT_SECRET, and CLIENT_URL.
-
-The health endpoint has returned HTTP 200.
-
-### Final Verification
-
-The frontend and backend have been tested together in production. Final authorization, validation, and rate-limiting checks remain pending.
+For more information, see `docs/reverb-api.md`.
 
 ## Current Limitations
 
@@ -352,46 +329,11 @@ The frontend and backend have been tested together in production. Final authoriz
 - Wantlists, trading, and public user profiles are reserved for future development.
 - Tone Hunter remains a planned feature.
 - Market price references are based on active listings rather than completed sales.
+- The authentication rate limiter uses an in-memory store, so enforcement may vary across server instances.
 
-These limitations are outside the current mandatory Stage 2 scope.
+## Future Improvements
 
-## Roadmap
-
-### Stage 1 — Completed
-
-- Responsive frontend built with React, TypeScript, and Material UI.
-- Instrument catalog and detail pages.
-- Personal collection interface.
-- Reverb API integration.
-- Market price references.
-- Initial public deployment on Vercel.
-
-### Stage 2 — Deployed
-
-- Express REST API with TypeScript.
-- MongoDB Atlas database integration.
-- User registration and login.
-- Password hashing and JWT authentication.
-- Protected routes and ownership authorization.
-- Instrument CRUD operations.
-- Database-backed public Explore catalog.
-- JWT persistence using localStorage.
-- Request validation and error handling.
-- Authentication rate limiting.
-- Success notifications for instrument operations.
-- Frontend and backend lint and build verification.
-
-### Final Review — Pending
-
-- Run final frontend and backend lint and build checks.
-- Complete production security and authorization tests.
-- Create the final pull request from stage-fullstack to main.
-- Submit the pull request link to TripleTen.
-
-### Future Improvements
-
-- Direct instrument image uploads.
-- Cloud-based image storage.
+- Direct instrument image uploads and galleries.
 - Serial-number identification.
 - Wantlists and trading.
 - Public user profiles.
@@ -400,26 +342,15 @@ These limitations are outside the current mandatory Stage 2 scope.
 
 ## About the Project
 
-GearVault is a TripleTen Software Engineering capstone project focused on building a practical full-stack application for musicians.
+GearVault is a full-stack application built for musicians and gear enthusiasts who want to organize their equipment and discover other collections.
 
-It demonstrates React and TypeScript development, REST API design, persistent data with MongoDB, authentication and authorization, third-party API integration, and responsive interface design.
+The project combines a responsive React frontend with an Express API, MongoDB persistence, JWT authentication, and Reverb marketplace integration.
 
-The long-term goal is to give musicians a place to document their equipment, explore other collections, and understand marketplace price references.
+The long-term goal is to give musicians a place to document their gear, explore the community, and understand marketplace asking prices.
 
 ## Documentation
 
-Frontend documentation:
-
-client/README.md
-
-Reverb API integration notes:
-
-docs/reverb-api.md
-
-GitHub repository:
-
-https://github.com/sergioflorean/project-gearvault
-
-Stage 1 Pull Request:
-
-https://github.com/sergioflorean/project-gearvault/pull/34
+- Frontend documentation: `client/README.md`
+- Backend documentation: `server/README.md`
+- Reverb API integration notes: `docs/reverb-api.md`
+- GitHub repository: https://github.com/sergioflorean/project-gearvault
