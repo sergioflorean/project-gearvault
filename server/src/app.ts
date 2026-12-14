@@ -1,4 +1,4 @@
-import "dotenv/config";
+import { env } from "./config/env.js";
 
 import express from "express";
 import mongoose from "mongoose";
@@ -12,7 +12,7 @@ app.set("trust proxy", 1);
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: env.CLIENT_URL,
   }),
 );
 
@@ -29,10 +29,10 @@ app.get("/health", (_req, res) => {
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 3001;
+const PORT = env.PORT;
 
 mongoose
-  .connect(process.env.MONGO_URI!, {
+  .connect(env.MONGO_URI, {
     maxPoolSize: 10,
   })
   .then(() => {
