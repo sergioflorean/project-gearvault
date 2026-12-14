@@ -37,7 +37,20 @@ export const apiRequest = async <T>(
     throw new Error("Network error: Could not connect to GearVault API.");
   }
 
-  const data: unknown = await response.json();
+  let data: unknown;
+
+  try {
+    data = await response.json();
+  } catch {
+    if (!response.ok) {
+      throw new ApiError(
+        `Request failed (${response.status})`,
+        response.status,
+      );
+    }
+
+    throw new Error("The server returned an invalid or empty response.");
+  }
 
   if (!response.ok) {
     const message =
